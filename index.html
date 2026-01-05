@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification - QrCode-Pay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 3rem 2rem;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: #FFF3CD;
+            color: #856404;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .message {
+            color: #555;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .details {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 2rem;
+            text-align: left;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .info-box strong {
+            color: #1976D2;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🔔</div>
+        <h1>Notification de Transaction</h1>
+        <div class="status">⏳ En attente de confirmation</div>
+        
+        <p class="message">
+            Une demande de paiement a été initiée. Veuillez consulter votre téléphone mobile pour confirmer la transaction avec votre code PIN.
+        </p>
+
+        <div class="details">
+            <div class="detail-item">
+                <span class="detail-label">Montant</span>
+                <span class="detail-value">5,000 FCFA</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Marchand</span>
+                <span class="detail-value">Boutique QrCode-Pay</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Référence</span>
+                <span class="detail-value">TRX-2026-00123</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Opérateur</span>
+                <span class="detail-value">MTN Mobile Money</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Date/Heure</span>
+                <span class="detail-value">05/01/2026 - 14:30</span>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>ℹ️ Information importante :</strong><br>
+            Vous allez recevoir une notification USSD sur votre téléphone mobile. Entrez votre code PIN pour confirmer le paiement. La transaction expire dans 5 minutes.
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="checkStatus()">
+                Vérifier le statut
+                <span class="loader" id="loader" style="display:none;"></span>
+            </button>
+            <a href="https://parfait217.github.io/qrcode-pay/" class="btn btn-secondary">
+                Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function checkStatus() {
+            const btn = document.querySelector('.btn-primary');
+            const loader = document.getElementById('loader');
+            const statusDiv = document.querySelector('.status');
+            
+            loader.style.display = 'inline-block';
+            btn.disabled = true;
+            
+            // Simulation de vérification
+            setTimeout(() => {
+                statusDiv.textContent = '⏳ Transaction en cours de traitement...';
+                statusDiv.style.background = '#D1ECF1';
+                statusDiv.style.color = '#0C5460';
+                loader.style.display = 'none';
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        // Auto-refresh simulation
+        let countdown = 300; // 5 minutes
+        setInterval(() => {
+            countdown--;
+            if (countdown <= 0) {
+                document.querySelector('.status').textContent = '⚠️ Transaction expirée';
+                document.querySelector('.status').style.background = '#F8D7DA';
+                document.querySelector('.status').style.color = '#721C24';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
